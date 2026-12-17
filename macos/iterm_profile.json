@@ -458,7 +458,7 @@
     "Blue Component" : 0.83529411764705885,
     "Green Component" : 0.90980392156862744
   },
-  "Non Ascii Font" : "Monaco 15",
+  "Non Ascii Font" : "MesloLGSForPowerline-Regular 15",
   "Ansi 6 Color (Dark)" : {
     "Red Component" : 0,
     "Color Space" : "sRGB",

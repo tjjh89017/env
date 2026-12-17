@@ -1,57 +1,69 @@
 #!/bin/bash
+# Set up the user environment on macOS (Homebrew) or Debian/Ubuntu (apt).
+# Usage: ./install.sh [--help] [STEP...]
+set -euo pipefail
 
-#install powerline-shell for fish
-function install_powerline(){
-	echo Config fish config.fish
-	cp ./config.fish "$HOME"/.config/fish/
-}
+REPO_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+export REPO_DIR
 
-# install vimrc
-function install_vimrc(){
-	echo Installing vimrc to "$HOME"/.vimrc
-	cp ./vimrc "$HOME"/.vimrc
-}
+# shellcheck source=lib/common.sh
+. "$REPO_DIR/lib/common.sh"
 
-# install Vundle.vim
-function install_Vundle.vim(){
-	echo Installing Vundle.vim to "$HOME"/.vim/bundle/Vundle.vim
-	git clone https://github.com/VundleVim/Vundle.vim ~/.vim/bundle/Vundle.vim
-	vim +PluginInstall +qall
-}
+case "$(uname -s)" in
+Darwin)
+	FLAVOR=macos
+	;;
+Linux)
+	have apt-get || die "apt-get not found. The Linux flavor supports only Debian and Ubuntu."
+	FLAVOR=linux
+	;;
+*)
+	die "Unsupported OS: $(uname -s)"
+	;;
+esac
 
-# install Homebrew and some software indeed
-function install_Homebrew(){
-	echo 'Installing HomeBrew'
-	/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-}
+# Each flavor sets STEPS and defines one step_NAME function per step.
+# shellcheck source=/dev/null
+. "$REPO_DIR/$FLAVOR/setup.sh"
+# shellcheck source=claude/setup.sh
+. "$REPO_DIR/claude/setup.sh"
+STEPS="$STEPS claude"
 
-# install some sofeware indeed
-# Todo: use list in file to do that better
-function install_brew_software(){
-	echo 'Installing software'
-	brew install wget git fish
-	brew install vim
-	brew install python
-
-	for i in $(cat brew.list)
-	do
-		brew install "$i"
+usage() {
+	printf 'Usage: %s [--help] [STEP...]\n\n' "$0"
+	printf 'Flavor: %s\n' "$FLAVOR"
+	printf 'Steps, in run order:\n'
+	for s in $STEPS; do
+		printf '  %s\n' "$s"
 	done
+	printf '\nWith no STEP, run all steps.\n'
 }
 
-function disable_ds_store(){
-	defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
-	defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
+is_step() {
+	local s
+	for s in $STEPS; do
+		[ "$s" = "$1" ] && return 0
+	done
+	return 1
 }
 
-function install_tmux_conf(){
-	mkdir -p $HOME/.config/tmux
-	cp tmux.conf $HOME/.config/tmux/tmux.conf
-}
+selected=""
+for arg in "$@"; do
+	case "$arg" in
+	-h | --help)
+		usage
+		exit 0
+		;;
+	*)
+		is_step "$arg" || die "Unknown step: $arg. Run $0 --help to list the steps."
+		selected="$selected $arg"
+		;;
+	esac
+done
+[ -n "$selected" ] || selected=$STEPS
 
-install_Homebrew
-install_brew_software
-install_vimrc
-install_Vundle.vim
-disable_ds_store
-install_tmux_conf
+for s in $selected; do
+	info "Step: $s"
+	"step_$s"
+done
+info "Done."

@@ -1,0 +1,49 @@
+# apt packages for the Linux flavor (Debian and Ubuntu). One per line.
+# The installer skips a package that the release does not have.
+
+# editors and terminal
+vim
+tmux
+tig
+tree
+bash-completion
+
+# languages and tools for the Claude Code setup
+build-essential
+clangd
+gh
+golang
+python3
+python3-pip
+python3-venv
+ipython3
+
+# general CLI
+axel
+binutils
+ca-certificates
+curl
+dos2unix
+git
+jq
+libpcre2-dev
+pv
+qrencode
+rsync
+unzip
+wget
+xz-utils
+yq
+
+# system and network
+htop
+inetutils-telnet
+iproute2
+ipmitool
+k9s
+mtr
+ncdu
+nload
+procps
+tcpdump
+wireguard-tools

@@ -1,0 +1,24 @@
+# Claude Code marketplaces and plugins, installed at user scope.
+# Line format:
+#   marketplace SOURCE              (claude plugin marketplace add SOURCE)
+#   plugin NAME@MARKETPLACE         (claude plugin install -s user NAME@MARKETPLACE)
+
+marketplace anthropics/claude-plugins-official
+marketplace https://github.com/elct9620/claudekit.git
+marketplace JetBrains/go-modern-guidelines
+
+plugin gopls-lsp@claude-plugins-official
+plugin clangd-lsp@claude-plugins-official
+plugin github@claude-plugins-official
+plugin commit-commands@claude-plugins-official
+plugin claude-code-setup@claude-plugins-official
+
+plugin coding@claudekit
+plugin spec@claudekit
+plugin license@claudekit
+plugin dependabot@claudekit
+plugin gha@claudekit
+plugin powerloop@claudekit
+
+# Needs go on PATH. Its skill builds its own CLI with 'go install' on first use.
+plugin modern-go-guidelines@goland-claude-marketplace

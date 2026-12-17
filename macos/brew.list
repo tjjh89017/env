@@ -1,0 +1,45 @@
+# Homebrew formulae for the macOS flavor. One per line.
+
+# shell and prompt
+fish
+powerline-go
+
+# editors and terminal
+vim
+tmux
+tig
+tree
+
+# languages and tools for the Claude Code setup
+gh
+go
+gopls
+python
+ipython
+
+# general CLI
+axel
+binutils
+curl
+dos2unix
+git
+jq
+pcre2
+pv
+qrencode
+watch
+wget
+xz
+yq
+
+# system and network
+htop
+iproute2mac
+ipmitool
+k9s
+mtr
+ncdu
+nload
+tcpdump
+telnet
+wireguard-tools

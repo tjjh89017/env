@@ -1,0 +1,42 @@
+# shellcheck shell=bash disable=SC1090,SC1091
+# User additions for bash. Installed to ~/.config/env/bashrc and sourced
+# from ~/.bashrc.
+
+export PATH="$HOME/.local/bin:$PATH"
+
+if [ "$TERM" == "xterm" ]; then
+    export TERM=xterm-256color
+fi
+export COLORTERM=truecolor
+
+# k8s
+if command -v kubectl >/dev/null 2>&1; then
+    source <(kubectl completion bash)
+fi
+
+# Golang
+#export GROOT="/usr/local/go"
+export GOPATH="$HOME/go"
+export PATH="$GOPATH/bin:$PATH"
+export PATH="/usr/local/go/bin:$PATH"
+
+# VyOS build
+alias vybld='docker pull vyos/vyos-build:rolling && docker run --rm -it \
+    -v "$(pwd)":/vyos \
+    -v "$HOME/.gitconfig":/etc/gitconfig \
+    -v "$HOME/.bash_aliases":/home/vyos_bld/.bash_aliases \
+    -v "$HOME/.bashrc":/home/vyos_bld/.bashrc \
+    -w /vyos --privileged --sysctl net.ipv6.conf.lo.disable_ipv6=0 \
+    -e GOSU_UID=$(id -u) -e GOSU_GID=$(id -g) \
+    vyos/vyos-build:rolling bash'
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# The github plugin of Claude Code sends this token to the GitHub MCP server.
+# 'gh auth token' fails without a login and needs no network.
+if command -v gh >/dev/null 2>&1 && _gh_token=$(gh auth token 2>/dev/null); then
+    export GITHUB_PERSONAL_ACCESS_TOKEN="$_gh_token"
+fi
+unset _gh_token

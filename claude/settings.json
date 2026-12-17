@@ -1,0 +1,113 @@
+{
+  "env": {
+    "ENABLE_LSP_TOOL": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "includeCoAuthoredBy": false,
+  "permissions": {
+    "allow": [
+      "Bash(gh pr merge:*)"
+    ],
+    "deny": [
+      "Bash(git add -A*)",
+      "Bash(git add .)",
+      "Bash(git add ./)",
+      "Bash(git add ./*)",
+      "Bash(git add --all*)",
+      "Bash(git push --force *)",
+      "Bash(git push * --force)",
+      "Bash(git push * --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)",
+      "Bash(git merge *)",
+      "Bash(gh repo delete *)",
+      "mcp__plugin_github_github__delete_repository",
+      "Read(~/.ssh/id_*)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.aws/credentials)",
+      "Read(~/.kube/config)",
+      "Read(~/.config/gh/hosts.yml)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.netrc)",
+      "Read(~/.claude/.credentials.json)"
+    ]
+  },
+  "model": "claude-fable-5-2",
+  "enabledPlugins": {
+    "gopls-lsp@claude-plugins-official": true,
+    "license@claudekit": true,
+    "spec@claudekit": true,
+    "coding@claudekit": true,
+    "dependabot@claudekit": true,
+    "gha@claudekit": true,
+    "powerloop@claudekit": true,
+    "github@claude-plugins-official": true,
+    "claude-code-setup@claude-plugins-official": true,
+    "commit-commands@claude-plugins-official": true,
+    "clangd-lsp@claude-plugins-official": true,
+    "modern-go-guidelines@goland-claude-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "claudekit": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/elct9620/claudekit.git"
+      },
+      "autoUpdate": true
+    },
+    "goland-claude-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "JetBrains/go-modern-guidelines"
+      },
+      "autoUpdate": true
+    }
+  },
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-fable-5-1": {
+      "effortLevel": "high",
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high",
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": "auto"
+    }
+  },
+  "autoCompactWindow": 500000,
+  "tui": "default",
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "switchModelsOnFlag": false,
+  "remoteControlAtStartup": false,
+  "agentPushNotifEnabled": true
+}
