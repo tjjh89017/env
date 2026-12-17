@@ -1,5 +1,4 @@
 set -x LANG en_US.UTF-8
-set -x POWERLINE_PATH $HOME/.vim/bundle/powerline
 
 # Homebrew: /opt/homebrew on Apple Silicon, /usr/local on Intel.
 for brew in /opt/homebrew/bin/brew /usr/local/bin/brew
