@@ -22,7 +22,7 @@ different, it saves a backup as `FILE.bak.YYYYMMDD-HHMMSS`.
 | --- | --- | --- |
 | Packages | Homebrew (`macos/brew.list`) | apt (`linux/apt.list`) |
 | Shell | fish with powerline-go | bash |
-| Vim, tmux | with powerline | without powerline |
+| Vim | with powerline | without powerline |
 | Font | Meslo LG S for Powerline | none |
 | Claude Code | yes | yes |
 
